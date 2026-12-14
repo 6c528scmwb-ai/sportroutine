@@ -111,6 +111,24 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .ses{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .ses>div{flex:1}
 textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px}
+.fig{width:100%;max-width:300px;height:auto;display:block;margin:8px auto;background:var(--bg);border-radius:10px}
+.fig .lb{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:5}
+.fig .nr,.fig .bd{stroke:var(--ink)}
+.fig .bd{stroke-width:6}
+.fig .far{stroke:var(--mut);opacity:.55}
+.fig .hd{fill:var(--ink)}
+.fig .fl{stroke:var(--line);stroke-width:2}
+.fig .eq{fill:var(--line)}
+.fig .eqs{stroke:var(--mut);stroke-width:4;stroke-linecap:round}
+.fig .wbg{fill:var(--line);opacity:.45}
+.fig .wt{fill:var(--acc)}
+.fig .pl{fill:var(--card);stroke:var(--acc);stroke-width:4}
+.fig .kbh{fill:none;stroke:var(--acc);stroke-width:3}
+.fig .cb{stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3}
+.fig .bnd{stroke:var(--acc);stroke-width:2.5}
+.fig .cap{fill:var(--mut);font-size:10px;font-family:inherit}
+.fig .ghost{opacity:.28}
+.rtfig .fig{max-width:420px}
 /* Nav, Timer, Toast */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;font-size:12px;color:var(--mut);text-decoration:none}
@@ -139,6 +157,7 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 <a href="#verlauf"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V4"/></svg>Verlauf</a>
 <a href="#mehr"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>Mehr</a>
 </nav>
+<script src="figs.js"></script>
 <script>
 {
 /* ---------- Daten: Übungen ---------- */
@@ -195,34 +214,34 @@ const UNIT={A:'Hüftstreckung, Zug, Rumpf',B:'Beine, Druck, Haltung, Rumpf'};
 const WARM=['5 min Rad oder Crosstrainer','Katze-Kuh, kleiner Bewegungsumfang','Glute Bridge × 10','Bird Dog × 5 pro Seite'];
 const RT={
 m:{n:'Morgenroutine',sub:'Aufrichtung und Aktivierung · ca. 15 min',steps:[
-{n:'Bauchatmung',s:90,d:'Rückenlage, Beine aufgestellt, Hände auf dem Bauch. Langsam durch die Nase einatmen, der Bauch hebt sich. Lang ausatmen.'},
-{n:'Schlüsselbeingrube ausstreichen',s:60,d:'Mit flachen Fingern sanft in die Grube oberhalb der Schlüsselbeine drücken und wieder lösen. Ruhig und mit wenig Druck.'},
-{n:'Fußpumpe',s:60,d:'Rückenlage. Füße zügig anziehen und strecken.'},
-{n:'Beckenkippen',s:60,d:'Rückenlage, Füße aufgestellt. Becken klein vor und zurück kippen, der untere Rücken bewegt sich nur leicht.'},
-{n:'Glute Bridge',r:'2 × 10',d:'Becken einrollen und anheben, bis Knie, Hüfte und Schultern eine Linie bilden. Kein Hohlkreuz.'},
-{n:'Bird Dog',r:'2 × 6 pro Seite',d:'Vierfüßlerstand. Gegengleich Arm und Bein strecken, 2 s halten. Der Rücken bleibt ruhig wie ein Tisch.'},
-{n:'Open Book',r:'5 pro Seite',d:'Seitlage, Knie angewinkelt übereinander. Den oberen Arm wie ein Buch nach hinten öffnen, der Blick folgt der Hand. Die Knie bleiben zusammen.'},
-{n:'Band Pull-Aparts',r:'2 × 15',d:'Band schulterbreit vor der Brust. Arme gestreckt auseinanderziehen, Schulterblätter zusammen, langsam zurück.'},
-{n:'Wall Angels',s:60,d:'Rücken an der Wand, Arme in U-Form an der Wand. Langsam nach oben und unten gleiten, Rippen unten halten.'},
-{n:'Wippen im Zehenstand',s:60,d:'Aufrecht stehen, locker auf die Zehenspitzen und zurück wippen. Aktiviert die Wadenmuskelpumpe.'}]},
+{n:'Bauchatmung',f:'breath',s:90,d:'Rückenlage, Beine aufgestellt, Hände auf dem Bauch. Langsam durch die Nase einatmen, der Bauch hebt sich. Lang ausatmen.'},
+{n:'Schlüsselbeingrube ausstreichen',f:'clav',s:60,d:'Mit flachen Fingern sanft in die Grube oberhalb der Schlüsselbeine drücken und wieder lösen. Ruhig und mit wenig Druck.'},
+{n:'Fußpumpe',f:'footpump',s:60,d:'Rückenlage. Füße zügig anziehen und strecken.'},
+{n:'Beckenkippen',f:'tilt',s:60,d:'Rückenlage, Füße aufgestellt. Becken klein vor und zurück kippen, der untere Rücken bewegt sich nur leicht.'},
+{n:'Glute Bridge',f:'bridge',r:'2 × 10',d:'Becken einrollen und anheben, bis Knie, Hüfte und Schultern eine Linie bilden. Kein Hohlkreuz.'},
+{n:'Bird Dog',f:'birddog',r:'2 × 6 pro Seite',d:'Vierfüßlerstand. Gegengleich Arm und Bein strecken, 2 s halten. Der Rücken bleibt ruhig wie ein Tisch.'},
+{n:'Open Book',f:'openbook',r:'5 pro Seite',d:'Seitlage, Knie angewinkelt übereinander. Den oberen Arm wie ein Buch nach hinten öffnen, der Blick folgt der Hand. Die Knie bleiben zusammen.'},
+{n:'Band Pull-Aparts',f:'pullapart',r:'2 × 15',d:'Band schulterbreit vor der Brust. Arme gestreckt auseinanderziehen, Schulterblätter zusammen, langsam zurück.'},
+{n:'Wall Angels',f:'wallangel',s:60,d:'Rücken an der Wand, Arme in U-Form an der Wand. Langsam nach oben und unten gleiten, Rippen unten halten.'},
+{n:'Wippen im Zehenstand',f:'tiptoe',s:60,d:'Aufrecht stehen, locker auf die Zehenspitzen und zurück wippen. Aktiviert die Wadenmuskelpumpe.'}]},
 a:{n:'Abendroutine',sub:'Entlasten, Mobilisieren, Lymphfluss · ca. 15 min',steps:[
-{n:'Beine an der Wand',s:180,d:'Rückenlage, Gesäß nah an der Wand, Beine hochlegen. Ruhige Bauchatmung.'},
-{n:'Knie zur Brust',s:60,d:'Rückenlage. Abwechselnd ein Knie sanft zur Brust ziehen.'},
-{n:'Hüftbeuger-Dehnung links',s:60,d:'Kniestand, linkes Knie unten, rechter Fuß vorn. Becken aufrichten (Schambein Richtung Bauchnabel), Gesäß anspannen, leicht nach vorn schieben. Kein Hohlkreuz.'},
-{n:'Hüftbeuger-Dehnung rechts',s:60,d:'Wie links, jetzt rechtes Knie unten.'},
-{n:'Gesäßdehnung links',s:60,d:'Rückenlage, linken Knöchel auf das rechte Knie legen (Figur 4) und den rechten Oberschenkel sanft heranziehen.'},
-{n:'Gesäßdehnung rechts',s:60,d:'Wie links, jetzt rechter Knöchel auf dem linken Knie.'},
-{n:'Ball: Gesäß links',s:60,d:'Black Roll Ball unter den linken Gesäßmuskel, langsam rollen oder auf empfindlichen Punkten ruhen. Nicht auf die Lendenwirbelsäule.'},
-{n:'Ball: Gesäß rechts',s:60,d:'Wie links. Nicht auf die Lendenwirbelsäule.'},
-{n:'Ball: Fußsohle links',s:60,d:'Im Stand oder Sitz die Fußsohle langsam über den Ball rollen.'},
-{n:'Ball: Fußsohle rechts',s:60,d:'Wie links.'},
-{n:'Kindhaltung',s:60,d:'Kniestand, Gesäß zu den Fersen, Arme nach vorn, Stirn ablegen. Ruhig in den Rücken atmen.'},
-{n:'Ruhige Atmung',s:60,d:'Rückenlage, langsam ausatmen und ausklingen lassen.'}]},
+{n:'Beine an der Wand',f:'legswall',s:180,d:'Rückenlage, Gesäß nah an der Wand, Beine hochlegen. Ruhige Bauchatmung.'},
+{n:'Knie zur Brust',f:'kneechest',s:60,d:'Rückenlage. Abwechselnd ein Knie sanft zur Brust ziehen.'},
+{n:'Hüftbeuger-Dehnung links',f:'hipflex',s:60,d:'Kniestand, linkes Knie unten, rechter Fuß vorn. Becken aufrichten (Schambein Richtung Bauchnabel), Gesäß anspannen, leicht nach vorn schieben. Kein Hohlkreuz.'},
+{n:'Hüftbeuger-Dehnung rechts',f:'hipflex',s:60,d:'Wie links, jetzt rechtes Knie unten.'},
+{n:'Gesäßdehnung links',f:'fig4',s:60,d:'Rückenlage, linken Knöchel auf das rechte Knie legen (Figur 4) und den rechten Oberschenkel sanft heranziehen.'},
+{n:'Gesäßdehnung rechts',f:'fig4',s:60,d:'Wie links, jetzt rechter Knöchel auf dem linken Knie.'},
+{n:'Ball: Gesäß links',f:'ballglute',s:60,d:'Black Roll Ball unter den linken Gesäßmuskel, langsam rollen oder auf empfindlichen Punkten ruhen. Nicht auf die Lendenwirbelsäule.'},
+{n:'Ball: Gesäß rechts',f:'ballglute',s:60,d:'Wie links. Nicht auf die Lendenwirbelsäule.'},
+{n:'Ball: Fußsohle links',f:'ballfoot',s:60,d:'Im Stand oder Sitz die Fußsohle langsam über den Ball rollen.'},
+{n:'Ball: Fußsohle rechts',f:'ballfoot',s:60,d:'Wie links.'},
+{n:'Kindhaltung',f:'child',s:60,d:'Kniestand, Gesäß zu den Fersen, Arme nach vorn, Stirn ablegen. Ruhig in den Rücken atmen.'},
+{n:'Ruhige Atmung',f:'rest',s:60,d:'Rückenlage, langsam ausatmen und ausklingen lassen.'}]},
 p:{n:'Bewegungspause',sub:'Für Schreibtisch und Auto · ca. 2 min',steps:[
-{n:'Zehenstand',r:'10 ×',d:'Aufrecht stehen, langsam auf die Zehenspitzen und zurück.'},
-{n:'Schulterkreisen',r:'10 × rückwärts',d:'Schultern groß und langsam nach hinten kreisen.'},
-{n:'Hüftbeuger-Dehnung im Stand links',s:30,d:'Schrittstellung, linkes Bein hinten. Becken aufrichten, Gesäß anspannen, leicht nach vorn schieben.'},
-{n:'Hüftbeuger-Dehnung im Stand rechts',s:30,d:'Wie links, jetzt rechtes Bein hinten.'}]}
+{n:'Zehenstand',f:'tiptoe',r:'10 ×',d:'Aufrecht stehen, langsam auf die Zehenspitzen und zurück.'},
+{n:'Schulterkreisen',f:'shcirc',r:'10 × rückwärts',d:'Schultern groß und langsam nach hinten kreisen.'},
+{n:'Hüftbeuger-Dehnung im Stand links',f:'hipflexst',s:30,d:'Schrittstellung, linkes Bein hinten. Becken aufrichten, Gesäß anspannen, leicht nach vorn schieben.'},
+{n:'Hüftbeuger-Dehnung im Stand rechts',f:'hipflexst',s:30,d:'Wie links, jetzt rechtes Bein hinten.'}]}
 };
 const TY={studio:'Studio',run:'Laufen',yoga:'Pilates / Yoga',rest:'Ruhetag'};
 const SH={studio:'Studio',run:'Lauf',yoga:'Kurs',rest:'Ruhe'};
@@ -312,7 +331,7 @@ function render(){let h;
   if(mode==='train'&&S.draft)h=vTrain();else if(mode==='rt'&&RP)h=vRt();else h={heute:vHeute,woche:vWoche,routinen:vRoutinen,verlauf:vVerlauf,mehr:vMehr}[view]();
   $('#main').innerHTML=h;
   document.querySelectorAll('nav.tabs a').forEach(a=>{const on=!mode&&a.getAttribute('href')==='#'+view;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  upd()}
+  upd();try{FIGS.figInit()}catch(e){}}
 const warnStore=()=>storeOk?'':`<section class="card warn"><p>Daten können auf diesem Gerät gerade nicht gespeichert werden. Einträge gehen beim Schließen verloren.</p></section>`;
 
 function vHeute(){const t=today(),p=prog(t),it=plan(t);
@@ -364,6 +383,7 @@ function vTrain(){const D=S.draft,P=PLAN[D.ph][D.unit];let n=0;
   return h}
 function exCard(D,P,i,n){const e=D.ex[i],x=EX[e.id],p=P[i]||[e.base,3,''],tgt=e.alt?p[4]:p[2],L=lastEx(e.id),fin=e.sets.every(s=>s.ok);
   return `<article class="card ex${fin?' fin':''}"><div class=exh><span class=num>${n}</span><div><h3>${x.n}</h3><p class=tg>${e.sets.length} × ${tgt}</p></div></div>
+  ${FIGS.figSVG(e.id)}
   ${p[3]?`<div class=seg role=group aria-label="Variante"><button class="${e.alt?'':'on'}" data-act=alt data-i=${i} data-v=0>${EX[p[0]].n}</button><button class="${e.alt?'on':''}" data-act=alt data-i=${i} data-v=1>${EX[p[3]].n} (optional)</button></div>`:''}
   <p class=l5>${x.l}</p><details><summary>Ausführung</summary><p>${x.d}</p></details>
   ${L?`<p class=last>Zuletzt (${fmtShort(L.date)}): ${sumSets(L.sets,x)}</p>`:''}
@@ -384,7 +404,7 @@ function vRt(){const R=RT[RP.id];
   const st=R.steps[RP.i],on=T&&T.kind==='routine',nx=R.steps[RP.i+1];
   return `<div class=top><button class=lnk data-act=rtend>‹ Beenden</button><span class="mut sm">${R.n} · ${RP.i+1} / ${R.steps.length}</span></div>
   <div class=prog><i style="width:${RP.i/R.steps.length*100}%"></i></div>
-  <h1>${st.n}</h1><p>${st.d}</p>
+  <h1>${st.n}</h1><div class=rtfig>${st.f?FIGS.figSVG(st.f):''}</div><p>${st.d}</p>
   <section class="card big">${st.s?`<p class=mut id=rtl>${on?esc(T.q[T.i].label):'Bereit'}</p><p class=bigt id=rtt>${fmtT(on?rem():st.s)}</p><button class="btn p" id=rtpb data-act=rtgo style="min-width:160px">${on?(T.paused?'Weiter':'Pause'):'Start'}</button>`:`<p class=bigr>${st.r}</p><p class="mut sm">In deinem Tempo, dann weiter.</p>`}</section>
   <div class=row2><button class=btn data-act=rtprev${RP.i?'':' disabled'}>‹ Zurück</button><button class="btn${st.s?'':' p'}" data-act=rtnext>${nx?'Weiter ›':'Abschließen'}</button></div>
   <p class="mut sm">${nx?`Danach: ${nx.n}`:'Letzte Übung'}</p>`}
@@ -429,7 +449,7 @@ function vMehr(){const p=prog(today());
   ${copyBox?`<p class="mut sm">Kopieren war nicht möglich. Text markieren und kopieren:</p><textarea readonly aria-label="Sicherungsdaten">${esc(copyBox)}</textarea>`:''}
   <label class=lb for=imp>Sicherung wiederherstellen (.json-Datei)</label><input id=imp type=file accept=".json,application/json,text/plain" data-b=imp>
   ${pendingImport?`<div class=btns><button class="btn p" data-act=impok>Wiederherstellen: ersetzt alle aktuellen Daten</button><button class=btn data-act=impno>Abbrechen</button></div>`:''}</section>`;
-  h+=`<h2>Übungen</h2>`+['fw','gk','m'].map(a=>`<section class=card><h3>${AREA[a]}</h3>${Object.values(EX).filter(x=>x.a===a).map(x=>`<details><summary>${x.n}</summary><p>${x.d}</p><p class=l5>${x.l}</p></details>`).join('')}</section>`).join('');
+  h+=`<h2>Übungen</h2><p class="mut sm">Die Schaubilder sind schematisch und zeigen den Bewegungsablauf. Kräftige Linie: Körperseite vorn, blasse Linie: Körperseite hinten, grün: Gewicht oder Gerät.</p>`+['fw','gk','m'].map(a=>`<section class=card><h3>${AREA[a]}</h3>${Object.entries(EX).filter(([,x])=>x.a===a).map(([id,x])=>`<details><summary>${x.n}</summary>${FIGS.figSVG(id)}<p>${x.d}</p><p class=l5>${x.l}</p></details>`).join('')}</section>`).join('');
   h+=`<h2>Grundsätze bei Gleitwirbel L5</h2><section class=card><ul class="rules sm"><li>Rücken in neutraler Haltung stabilisieren, nicht viel bewegen.</li><li>Meiden: Hohlkreuz am Bewegungsende und unter Last, Hyperextensions über neutral, Superman, tiefe Rückbeugen, hängendes Beinheben.</li><li>Rumpfübungen am Ende des Trainings, nie vor Kreuzheben oder Kniebeuge.</li><li>Bei ausstrahlenden Schmerzen ins Bein oder Taubheit: abbrechen und ärztlich abklären.</li></ul></section>`;
   h+=`<h2>Auf den Home-Bildschirm</h2><section class=card><p class=sm>In Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach startet die App wie eine normale App und funktioniert auch offline.</p></section>`;
   h+=`<h2>Zurücksetzen</h2><section class=card><button class="btn wide" data-act=reset>${conf==='reset'?'Wirklich alle Daten löschen?':'Alle Daten löschen'}</button></section>
