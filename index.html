@@ -161,7 +161,8 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 <script>
 {
 /* ---------- Daten: Übungen ---------- */
-const AREA={fw:'Freie Gewichte',gk:'Geräte & Kabel',m:'Matte'};
+const AREA={fw:'Freie Gewichte',gk:'Latzug & Klimmzugstange',bd:'Band (am Rack befestigt)',m:'Matte'};
+const AREAS=['fw','gk','bd','m'];
 const EX={
 kbdl:{n:'Kreuzheben mit 2 Kettlebells',a:'fw',w:1,u:'Wdh',d:'Kettlebells neben den Füßen, Stand hüftbreit. Hüfte nach hinten schieben, Knie leicht beugen, Rücken lang. Griffe fest, Bauch anspannen, aus den Beinen hochdrücken und oben das Gesäß anspannen.',l:'Oben aufrecht stehen, nicht nach hinten lehnen.'},
 rdl:{n:'Rumänisches Kreuzheben (Langhantel)',a:'fw',w:1,u:'Wdh',d:'Stange vor den Oberschenkeln, Knie leicht gebeugt. Hüfte nach hinten schieben und die Stange nah am Bein absenken, bis die Rückseite der Oberschenkel deutlich zieht. Über die Hüfte wieder aufrichten.',l:'Nur so tief, wie der Rücken neutral bleibt. Oben nicht überstrecken.'},
@@ -175,7 +176,8 @@ bentrow:{n:'Rudern vorgebeugt',a:'fw',w:1,u:'Wdh',d:'Kurz- oder Langhantel. Ober
 lat:{n:'Latzug',a:'gk',w:1,u:'Wdh',d:'Schulterbreiter Griff, Oberschenkel fixiert. Stange zur oberen Brust ziehen, Schulterblätter nach unten führen, langsam zurück.',l:'Nicht zurücklehnen, kein Hohlkreuz.'},
 latc:{n:'Latzug enger Griff',a:'gk',w:1,u:'Wdh',d:'Enger, paralleler Griff, sonst wie Latzug. Griff zur oberen Brust ziehen.',l:'Oberkörper bleibt ruhig.'},
 crow:{n:'Rudern am Kabel sitzend',a:'gk',w:1,u:'Wdh',d:'Aufrecht sitzen, Knie leicht gebeugt. Griff zum Bauch ziehen, Schulterblätter zusammen, kontrolliert zurück.',l:'Oberkörper bleibt aufrecht, kein Schwung aus dem Rücken.'},
-chin:{n:'Klimmzug mit Unterstützung',a:'gk',w:1,u:'Wdh',d:'Am Gerät mit Gegengewicht oder mit Band. Aus dem Hang die Schulterblätter nach unten ziehen, Kinn über die Stange, langsam ablassen. Eingetragene kg = Unterstützung: weniger ist schwerer.',l:'Beine leicht vor dem Körper, kein Hohlkreuz.'},
+csrow:{n:'Rudern auf der Schrägbank',a:'fw',w:1,u:'Wdh',d:'Bank auf ca. 30–45° stellen, in Bauchlage auflegen, Kurzhanteln hängen nach unten. Zur Hüfte ziehen, Schulterblätter zusammen, langsam ablassen.',l:'Der Bauch liegt auf, der untere Rücken ist entlastet. Kopf in Verlängerung der Wirbelsäule.'},
+chin:{n:'Klimmzug mit Band',a:'gk',w:0,u:'Wdh',d:'Langes Widerstandsband an der Klimmzugstange einhängen, Knie oder Fuß in die Schlaufe. Aus dem Hang die Schulterblätter nach unten ziehen, Kinn über die Stange, langsam ablassen. Mit der Zeit dünneres Band wählen.',l:'Beine leicht vor dem Körper, kein Hohlkreuz.'},
 deadbug:{n:'Dead Bug',a:'m',w:0,u:'Wdh',s:1,d:'Rückenlage, Arme zur Decke, Hüfte und Knie 90°. Gegengleich einen Arm und ein Bein langsam strecken, dabei ausatmen. Zurück und Seite wechseln.',l:'Der untere Rücken bleibt am Boden. Hebt er ab: Bewegung kleiner machen.'},
 deadbug2:{n:'Dead Bug, Beine gestreckt',a:'m',w:0,u:'Wdh',s:1,d:'Wie Dead Bug, das Bein wird gestreckt Richtung Boden abgesenkt.',l:'Nur so weit absenken, wie der untere Rücken am Boden bleibt.'},
 sidek:{n:'Seitstütz auf den Knien',a:'m',w:0,u:'s',s:1,d:'Seitlage, Ellbogen unter der Schulter, Knie gebeugt. Hüfte anheben, bis Knie, Hüfte und Kopf eine Linie bilden.',l:'Hüfte nicht nach hinten schieben.'},
@@ -192,24 +194,28 @@ standw:{n:'Standwaage',a:'fw',w:1,u:'Wdh',s:1,d:'Einbeiniges Kreuzheben: Gewicht
 dbbench:{n:'Kurzhantel-Bankdrücken',a:'fw',w:1,u:'Wdh',d:'Rückenlage auf der Bank, Füße fest am Boden. Kurzhanteln kontrolliert absenken und hochdrücken.',l:'Kein starkes Hohlkreuz auf der Bank.'},
 carry:{n:'Suitcase Carry',a:'fw',w:1,u:'m',s:1,d:'Eine schwere Kurzhantel oder Kettlebell in einer Hand, aufrecht gehen.',l:'Nicht zur Seite neigen, Schultern gerade.'},
 cpress:{n:'Brustpresse',a:'gk',w:1,u:'Wdh',d:'Sitz so einstellen, dass die Griffe auf Brusthöhe sind. Kontrolliert drücken und zurückführen.',l:'Rücken bleibt an der Lehne.'},
-face:{n:'Face Pulls',a:'gk',w:1,u:'Wdh',d:'Seil am Kabel auf Augenhöhe. Zum Gesicht ziehen, Ellbogen hoch und nach außen, Schulterblätter zusammen.',l:'Nicht zurücklehnen.'},
-pallof:{n:'Pallof Press',a:'gk',w:1,u:'Wdh',s:1,d:'Seitlich zum Kabelzug, Griff vor der Brust. Arme gerade nach vorn drücken und zurück, ohne dass der Rumpf mitdreht.',l:'Becken und Schultern bleiben nach vorn ausgerichtet.'},
-pallofh:{n:'Pallof Press mit Halten',a:'gk',w:1,u:'Wdh',s:1,d:'Wie Pallof Press, die Arme vorn jeweils 5 s halten.',l:'Rumpf bleibt ruhig.'},
-pallofs:{n:'Pallof Press mit Schritt',a:'gk',w:1,u:'Wdh',s:1,d:'Arme vorn gestreckt halten und seitlich vom Kabelzug weg und wieder zurück gehen.',l:'Rumpf bleibt ruhig.'},
+floorp:{n:'Kurzhantel-Bodendrücken',a:'fw',w:1,u:'Wdh',d:'Rückenlage auf dem Boden oder der Matte, Knie aufgestellt. Kurzhanteln über der Brust, absenken bis die Oberarme den Boden berühren, wieder hochdrücken.',l:'Der Rücken liegt flach, ein Hohlkreuz ist kaum möglich.'},
+face:{n:'Face Pulls mit Band',a:'bd',w:0,u:'Wdh',d:'Band auf Augenhöhe am Rack befestigen. Zum Gesicht ziehen, Ellbogen hoch und nach außen, Schulterblätter zusammen. Mehr Widerstand: weiter weg stellen oder stärkeres Band.',l:'Nicht zurücklehnen.'},
+pallof:{n:'Pallof Press mit Band',a:'bd',w:0,u:'Wdh',s:1,d:'Band auf Brusthöhe am Rack befestigen, seitlich dazu stellen, Griff vor der Brust. Arme gerade nach vorn drücken und zurück, ohne dass der Rumpf mitdreht.',l:'Becken und Schultern bleiben nach vorn ausgerichtet.'},
+pallofh:{n:'Pallof Press mit Halten',a:'bd',w:0,u:'Wdh',s:1,d:'Wie Pallof Press mit Band, die Arme vorn jeweils 5 s halten.',l:'Rumpf bleibt ruhig.'},
+pallofs:{n:'Pallof Press mit Schritt',a:'bd',w:0,u:'Wdh',s:1,d:'Arme vorn gestreckt halten und seitlich vom Rack weg und wieder zurück gehen. Das Band zieht stärker, je weiter du gehst.',l:'Rumpf bleibt ruhig.'},
 abd:{n:'Abduktion am Kabel',a:'gk',w:1,u:'Wdh',s:1,d:'Manschette am Fußgelenk, seitlich zum Kabelzug. Bein kontrolliert seitlich abspreizen.',l:'Oberkörper aufrecht, nicht zur Seite neigen.'},
+walk:{n:'Seitgang mit Miniband',a:'bd',w:0,u:'Wdh',s:1,d:'Miniband über den Knöcheln oder knapp über den Knien. Leicht in die Knie, Oberkörper aufrecht, seitliche Schritte mit Spannung im Band.',l:'Becken bleibt gerade, nicht seitlich kippen.'},
 plank:{n:'Unterarmstütz',a:'m',w:0,u:'s',d:'Ellbogen unter den Schultern, Körper in einer Linie, Gesäß und Bauch fest.',l:'Becken nicht durchhängen lassen.'},
 plankw:{n:'Unterarmstütz mit Gewichtsverlagerung',a:'m',w:0,u:'s',d:'Unterarmstütz, das Gewicht langsam vor und zurück oder von Seite zu Seite verlagern.',l:'Becken bleibt ruhig.'},
 push:{n:'Liegestütz',a:'m',w:0,u:'Wdh',d:'Hände etwas breiter als schulterbreit, Körper in einer Linie. Bei Bedarf Hände erhöht auf einer Bank.',l:'Becken nicht durchhängen lassen.'}
 };
 /* [id, Sätze, Ziel, Alternative-id, Alternative-Ziel] */
 const PLAN={
-1:{A:[['kbdl',3,'12–15'],['lat',3,'12–15'],['crow',3,'12–15'],['gbridge',3,'12–15'],['deadbug',3,'8 / Seite'],['sidek',3,'20 s / Seite']],
-   B:[['goblet',3,'12–15'],['lunge',3,'10–12 / Seite'],['halo',3,'5–8 / Richtung'],['cpress',3,'12–15'],['face',3,'15'],['pallof',3,'10 / Seite'],['abd',3,'15 / Seite'],['plank',3,'20 s']]},
+1:{A:[['kbdl',3,'12–15'],['csrow',3,'12–15'],['lat',3,'12–15'],['gbridge',3,'12–15'],['deadbug',3,'8 / Seite'],['sidek',3,'20 s / Seite']],
+   B:[['goblet',3,'12–15'],['lunge',3,'10–12 / Seite'],['halo',3,'5–8 / Richtung'],['floorp',3,'12–15'],['face',3,'15'],['pallof',3,'10 / Seite'],['walk',3,'12 Schritte / Seite'],['plank',3,'20 s']]},
 2:{A:[['rdl',3,'8–12'],['hthrust',3,'8–12'],['dbrow',3,'8–12 / Seite'],['latc',3,'8–12'],['deadbug2',3,'8 / Seite'],['side',3,'30 s / Seite']],
    B:[['goblet',3,'8–12'],['split',3,'8–12 / Seite'],['standw',3,'8–10 / Seite'],['dbbench',3,'8–12'],['halo',3,'6–8 / Richtung'],['face',3,'12–15'],['pallofh',3,'10 / Seite'],['plank',3,'30 s']]},
-3:{A:[['trapbar',4,'6–10','swing','10–15'],['hthrust1',3,'8–10 / Seite'],['bentrow',3,'6–10'],['chin',3,'6–8'],['saw',3,'8–10'],['sidel',3,'30 s / Seite']],
+3:{A:[['trapbar',4,'6–10','swing','10–15'],['hthrust1',3,'8–10 / Seite'],['bentrow',3,'6–10'],['chin',3,'5–8'],['saw',3,'8–10'],['sidel',3,'30 s / Seite']],
    B:[['front',4,'6–10'],['bulg',3,'6–10 / Seite'],['carry',3,'20 m / Seite'],['halo',3,'6–8 / Richtung'],['face',3,'12–15'],['pallofs',3,'8–10 / Seite'],['push',3,'8–12'],['plankw',3,'40 s']]}
 };
+const USED=new Set(Object.values(PLAN).flatMap(u=>[...u.A,...u.B]).flatMap(q=>[q[0],q[3],q[0]==='lat'?'latc':null]).filter(Boolean));
+const pEnt=(D,i)=>{const P=PLAN[D.ph][D.unit],e=D.ex[i];return(P[i]&&P[i][0]===e.base)?P[i]:(P.find(q=>q[0]===e.base)||[e.base,e.sets.length,''])};
 const UNIT={A:'Hüftstreckung, Zug, Rumpf',B:'Beine, Druck, Haltung, Rumpf'};
 const WARM=['5 min Rad oder Crosstrainer','Katze-Kuh, kleiner Bewegungsumfang','Glute Bridge × 10','Bird Dog × 5 pro Seite'];
 const RT={
@@ -375,13 +381,13 @@ function vTrain(){const D=S.draft,P=PLAN[D.ph][D.unit];let n=0;
   let h=`<div class=top><button class=lnk data-act=leave>‹ Übersicht</button><span class="mut sm">${fmtShort(D.date)}</span></div>
   <h1>Studio ${D.unit}</h1><p class=mut>${UNIT[D.unit]} · Phase ${D.ph}${D.w>=1?` · Woche ${D.w}`:''}</p>${D.deload?'<section class="card acc"><p>Entlastungswoche: 1 Satz weniger, Gewicht wie zuletzt oder leicht darunter.</p></section>':''}${warnStore()}
   <section class=card><h3>Aufwärmen · ca. 8 min</h3>${WARM.map((w,i)=>`<label class=chk><input type=checkbox data-b=warm data-i=${i}${D.warm[i]?' checked':''}> ${w}</label>`).join('')}</section>`;
-  for(const a of['fw','gk','m']){const idx=D.ex.map((e,i)=>i).filter(i=>EX[D.ex[i].base].a===a);if(!idx.length)continue;
+  for(const a of AREAS){const idx=D.ex.map((e,i)=>i).filter(i=>EX[D.ex[i].base].a===a);if(!idx.length)continue;
     h+=`<h2>${AREA[a]}</h2>`+idx.map(i=>exCard(D,P,i,++n)).join('')}
   const open=D.ex.reduce((c,e)=>c+e.sets.filter(s=>!s.ok).length,0);
   h+=`<div class=row><button class="btn p wide" data-act=finish>${conf==='finish'?`Noch ${open} Sätze offen. Trotzdem abschließen?`:'Training abschließen'}</button></div>
   <div class=row><button class="btn wide" data-act=discard>${conf==='discard'?'Wirklich verwerfen? Nichts wird gespeichert.':'Training verwerfen'}</button></div>`;
   return h}
-function exCard(D,P,i,n){const e=D.ex[i],x=EX[e.id],p=P[i]||[e.base,3,''],tgt=e.alt?p[4]:p[2],L=lastEx(e.id),fin=e.sets.every(s=>s.ok);
+function exCard(D,P,i,n){const e=D.ex[i],x=EX[e.id],p=pEnt(D,i),tgt=e.alt?p[4]:p[2],L=lastEx(e.id),fin=e.sets.every(s=>s.ok);
   return `<article class="card ex${fin?' fin':''}"><div class=exh><span class=num>${n}</span><div><h3>${x.n}</h3><p class=tg>${e.sets.length} × ${tgt}</p></div></div>
   ${FIGS.figSVG(e.id)}
   ${p[3]?`<div class=seg role=group aria-label="Variante"><button class="${e.alt?'':'on'}" data-act=alt data-i=${i} data-v=0>${EX[p[0]].n}</button><button class="${e.alt?'on':''}" data-act=alt data-i=${i} data-v=1>${EX[p[3]].n} (optional)</button></div>`:''}
@@ -449,7 +455,7 @@ function vMehr(){const p=prog(today());
   ${copyBox?`<p class="mut sm">Kopieren war nicht möglich. Text markieren und kopieren:</p><textarea readonly aria-label="Sicherungsdaten">${esc(copyBox)}</textarea>`:''}
   <label class=lb for=imp>Sicherung wiederherstellen (.json-Datei)</label><input id=imp type=file accept=".json,application/json,text/plain" data-b=imp>
   ${pendingImport?`<div class=btns><button class="btn p" data-act=impok>Wiederherstellen: ersetzt alle aktuellen Daten</button><button class=btn data-act=impno>Abbrechen</button></div>`:''}</section>`;
-  h+=`<h2>Übungen</h2><p class="mut sm">Die Schaubilder sind schematisch und zeigen den Bewegungsablauf. Kräftige Linie: Körperseite vorn, blasse Linie: Körperseite hinten, grün: Gewicht oder Gerät.</p>`+['fw','gk','m'].map(a=>`<section class=card><h3>${AREA[a]}</h3>${Object.entries(EX).filter(([,x])=>x.a===a).map(([id,x])=>`<details><summary>${x.n}</summary>${FIGS.figSVG(id)}<p>${x.d}</p><p class=l5>${x.l}</p></details>`).join('')}</section>`).join('');
+  h+=`<h2>Übungen</h2><p class="mut sm">Die Schaubilder sind schematisch und zeigen den Bewegungsablauf. Kräftige Linie: Körperseite vorn, blasse Linie: Körperseite hinten, grün: Gewicht oder Gerät.</p>`+AREAS.map(a=>`<section class=card><h3>${AREA[a]}</h3>${Object.entries(EX).filter(([id,x])=>x.a===a&&USED.has(id)).map(([id,x])=>`<details><summary>${x.n}</summary>${FIGS.figSVG(id)}<p>${x.d}</p><p class=l5>${x.l}</p></details>`).join('')}</section>`).join('');
   h+=`<h2>Grundsätze bei Gleitwirbel L5</h2><section class=card><ul class="rules sm"><li>Rücken in neutraler Haltung stabilisieren, nicht viel bewegen.</li><li>Meiden: Hohlkreuz am Bewegungsende und unter Last, Hyperextensions über neutral, Superman, tiefe Rückbeugen, hängendes Beinheben.</li><li>Rumpfübungen am Ende des Trainings, nie vor Kreuzheben oder Kniebeuge.</li><li>Bei ausstrahlenden Schmerzen ins Bein oder Taubheit: abbrechen und ärztlich abklären.</li></ul></section>`;
   h+=`<h2>Auf den Home-Bildschirm</h2><section class=card><p class=sm>In Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach startet die App wie eine normale App und funktioniert auch offline.</p></section>`;
   h+=`<h2>Zurücksetzen</h2><section class=card><button class="btn wide" data-act=reset>${conf==='reset'?'Wirklich alle Daten löschen?':'Alle Daten löschen'}</button></section>
@@ -463,15 +469,15 @@ const ACT={
   resume(){mode='train';conf=null;wake(true);render();scrollTo(0,0)},
   leave(){mode=null;conf=null;wake(false);render();scrollTo(0,0)},
   set(d){const D=S.draft,e=D.ex[d.i],s=e.sets[d.j],x=EX[e.id];s.ok=!s.ok;
-    if(s.ok&&s.v===''&&x.u==='s'){const P=PLAN[D.ph][D.unit][d.i];s.v=String(secs(e.alt?P[4]:P[2]))}
+    if(s.ok&&s.v===''&&x.u==='s'){const P=pEnt(D,d.i);s.v=String(secs(e.alt?P[4]:P[2]))}
     conf=null;save();render();
     if(s.ok){const left=D.ex.some(z=>z.sets.some(q=>!q.ok));if(left)startRest(EX[e.base].a);else{T=null;upd();toast('Alle Sätze erledigt')}}},
-  hold(d){const D=S.draft,e=D.ex[d.i],s=e.sets[d.j],x=EX[e.id],P=PLAN[D.ph][D.unit][d.i];const sec=Number(s.v)||secs(e.alt?P[4]:P[2]);
+  hold(d){const D=S.draft,e=D.ex[d.i],s=e.sets[d.j],x=EX[e.id],P=pEnt(D,d.i);const sec=Number(s.v)||secs(e.alt?P[4]:P[2]);
     const q=[{label:'Gleich geht’s los',sec:3,prep:1}].concat(x.s?[{label:'Links halten',sec},{label:'Seite wechseln',sec:5,prep:1},{label:'Rechts halten',sec}]:[{label:'Halten',sec}]);
     runSeq(q,()=>{s.ok=true;s.v=String(sec);save();if(mode==='train')render();if(D.ex.some(z=>z.sets.some(q=>!q.ok)))startRest(EX[e.base].a)},'hold')},
   addset(d){const e=S.draft.ex[d.i],l=e.sets[e.sets.length-1];e.sets.push({kg:l?l.kg:'',v:l?l.v:'',ok:false});save();render()},
   delset(d){const e=S.draft.ex[d.i];if(e.sets.length>1)e.sets.pop();save();render()},
-  alt(d){const D=S.draft,e=D.ex[d.i],P=PLAN[D.ph][D.unit][d.i],a=d.v==='1';if(e.alt===a)return;e.alt=a;e.id=a?P[3]:P[0];e.sets=fillSets(e.id,e.sets.length);save();render()},
+  alt(d){const D=S.draft,e=D.ex[d.i],P=pEnt(D,d.i),a=d.v==='1';if(e.alt===a)return;e.alt=a;e.id=a?P[3]:P[0];e.sets=fillSets(e.id,e.sets.length);save();render()},
   finish(){const D=S.draft,open=D.ex.some(e=>e.sets.some(s=>!s.ok));if(open&&conf!=='finish'){conf='finish';render();return}
     if(!D.ex.some(e=>e.sets.some(s=>s.ok))){toast('Noch kein Satz erledigt');conf=null;render();return}
     D.done=true;D.ts=Date.now();S.sessions.push(D);S.draft=null;save();T=null;mode=null;conf=null;wake(false);view='heute';
