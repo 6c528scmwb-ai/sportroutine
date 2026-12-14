@@ -161,7 +161,7 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 <script>
 {
 /* ---------- Daten: Übungen ---------- */
-const AREA={fw:'Freie Gewichte',gk:'Latzug & Klimmzugstange',bd:'Band (am Rack befestigt)',m:'Matte'};
+const AREA={fw:'Freie Gewichte',gk:'Klimmzuggerät',bd:'Band (am Rack befestigt)',m:'Matte'};
 const AREAS=['fw','gk','bd','m'];
 const EX={
 kbdl:{n:'Kreuzheben mit 2 Kettlebells',a:'fw',w:1,u:'Wdh',d:'Kettlebells neben den Füßen, Stand hüftbreit. Hüfte nach hinten schieben, Knie leicht beugen, Rücken lang. Griffe fest, Bauch anspannen, aus den Beinen hochdrücken und oben das Gesäß anspannen.',l:'Oben aufrecht stehen, nicht nach hinten lehnen.'},
@@ -177,7 +177,7 @@ lat:{n:'Latzug',a:'gk',w:1,u:'Wdh',d:'Schulterbreiter Griff, Oberschenkel fixier
 latc:{n:'Latzug enger Griff',a:'gk',w:1,u:'Wdh',d:'Enger, paralleler Griff, sonst wie Latzug. Griff zur oberen Brust ziehen.',l:'Oberkörper bleibt ruhig.'},
 crow:{n:'Rudern am Kabel sitzend',a:'gk',w:1,u:'Wdh',d:'Aufrecht sitzen, Knie leicht gebeugt. Griff zum Bauch ziehen, Schulterblätter zusammen, kontrolliert zurück.',l:'Oberkörper bleibt aufrecht, kein Schwung aus dem Rücken.'},
 csrow:{n:'Rudern auf der Schrägbank',a:'fw',w:1,u:'Wdh',d:'Bank auf ca. 30–45° stellen, in Bauchlage auflegen, Kurzhanteln hängen nach unten. Zur Hüfte ziehen, Schulterblätter zusammen, langsam ablassen.',l:'Der Bauch liegt auf, der untere Rücken ist entlastet. Kopf in Verlängerung der Wirbelsäule.'},
-chin:{n:'Klimmzug mit Band',a:'gk',w:0,u:'Wdh',d:'Langes Widerstandsband an der Klimmzugstange einhängen, Knie oder Fuß in die Schlaufe. Aus dem Hang die Schulterblätter nach unten ziehen, Kinn über die Stange, langsam ablassen. Mit der Zeit dünneres Band wählen.',l:'Beine leicht vor dem Körper, kein Hohlkreuz.'},
+chin:{n:'Klimmzug mit Unterstützung',a:'gk',w:1,u:'Wdh',d:'Am Klimmzuggerät mit Gegengewicht auf die Plattform knien oder stellen. Aus dem Hang die Schulterblätter nach unten ziehen, Kinn über die Stange, langsam ablassen. Eingetragene kg = Unterstützung: weniger kg ist schwerer.',l:'Bauch und Gesäß anspannen, kein Hohlkreuz beim Hochziehen.'},
 deadbug:{n:'Dead Bug',a:'m',w:0,u:'Wdh',s:1,d:'Rückenlage, Arme zur Decke, Hüfte und Knie 90°. Gegengleich einen Arm und ein Bein langsam strecken, dabei ausatmen. Zurück und Seite wechseln.',l:'Der untere Rücken bleibt am Boden. Hebt er ab: Bewegung kleiner machen.'},
 deadbug2:{n:'Dead Bug, Beine gestreckt',a:'m',w:0,u:'Wdh',s:1,d:'Wie Dead Bug, das Bein wird gestreckt Richtung Boden abgesenkt.',l:'Nur so weit absenken, wie der untere Rücken am Boden bleibt.'},
 sidek:{n:'Seitstütz auf den Knien',a:'m',w:0,u:'s',s:1,d:'Seitlage, Ellbogen unter der Schulter, Knie gebeugt. Hüfte anheben, bis Knie, Hüfte und Kopf eine Linie bilden.',l:'Hüfte nicht nach hinten schieben.'},
@@ -207,14 +207,14 @@ push:{n:'Liegestütz',a:'m',w:0,u:'Wdh',d:'Hände etwas breiter als schulterbrei
 };
 /* [id, Sätze, Ziel, Alternative-id, Alternative-Ziel] */
 const PLAN={
-1:{A:[['kbdl',3,'12–15'],['csrow',3,'12–15'],['lat',3,'12–15'],['gbridge',3,'12–15'],['deadbug',3,'8 / Seite'],['sidek',3,'20 s / Seite']],
+1:{A:[['kbdl',3,'12–15'],['csrow',3,'12–15'],['chin',3,'10–12'],['gbridge',3,'12–15'],['deadbug',3,'8 / Seite'],['sidek',3,'20 s / Seite']],
    B:[['goblet',3,'12–15'],['lunge',3,'10–12 / Seite'],['halo',3,'5–8 / Richtung'],['floorp',3,'12–15'],['face',3,'15'],['pallof',3,'10 / Seite'],['walk',3,'12 Schritte / Seite'],['plank',3,'20 s']]},
-2:{A:[['rdl',3,'8–12'],['hthrust',3,'8–12'],['dbrow',3,'8–12 / Seite'],['latc',3,'8–12'],['deadbug2',3,'8 / Seite'],['side',3,'30 s / Seite']],
+2:{A:[['rdl',3,'8–12'],['hthrust',3,'8–12'],['dbrow',3,'8–12 / Seite'],['chin',3,'8–10'],['deadbug2',3,'8 / Seite'],['side',3,'30 s / Seite']],
    B:[['goblet',3,'8–12'],['split',3,'8–12 / Seite'],['standw',3,'8–10 / Seite'],['dbbench',3,'8–12'],['halo',3,'6–8 / Richtung'],['face',3,'12–15'],['pallofh',3,'10 / Seite'],['plank',3,'30 s']]},
 3:{A:[['trapbar',4,'6–10','swing','10–15'],['hthrust1',3,'8–10 / Seite'],['bentrow',3,'6–10'],['chin',3,'5–8'],['saw',3,'8–10'],['sidel',3,'30 s / Seite']],
    B:[['front',4,'6–10'],['bulg',3,'6–10 / Seite'],['carry',3,'20 m / Seite'],['halo',3,'6–8 / Richtung'],['face',3,'12–15'],['pallofs',3,'8–10 / Seite'],['push',3,'8–12'],['plankw',3,'40 s']]}
 };
-const USED=new Set(Object.values(PLAN).flatMap(u=>[...u.A,...u.B]).flatMap(q=>[q[0],q[3],q[0]==='lat'?'latc':null]).filter(Boolean));
+const USED=new Set(Object.values(PLAN).flatMap(u=>[...u.A,...u.B]).flatMap(q=>[q[0],q[3]]).filter(Boolean));
 const pEnt=(D,i)=>{const P=PLAN[D.ph][D.unit],e=D.ex[i];return(P[i]&&P[i][0]===e.base)?P[i]:(P.find(q=>q[0]===e.base)||[e.base,e.sets.length,''])};
 const UNIT={A:'Hüftstreckung, Zug, Rumpf',B:'Beine, Druck, Haltung, Rumpf'};
 const WARM=['5 min Rad oder Crosstrainer','Katze-Kuh, kleiner Bewegungsumfang','Glute Bridge × 10','Bird Dog × 5 pro Seite'];
