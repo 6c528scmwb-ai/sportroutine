@@ -285,13 +285,14 @@ const secs=t=>Number((String(t).match(/(\d+)\s*s/)||[])[1]||30);
 const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 
 /* ---------- Speicher ---------- */
-const KEY='sportroutine.v1',OLDKEY='stabile-mitte.v1';
+const KEY='sportroutine.v2';
+try{['sportroutine.v1','stabile-mitte.v1'].forEach(k=>localStorage.removeItem(k))}catch(e){}
 let S;
 function defStart(){const t=today();return dow(t)===6?addD(t,1):monday(t)}
 function fresh(){return{v:1,settings:{start:defStart(),phase:0,rest:90,restCore:45},weeks:{},done:{},routines:{},sessions:[],draft:null}}
 function norm(o){const f=fresh();if(!o||o.v!==1)return f;o.settings={...f.settings,...(o.settings||{})};for(const k of['weeks','done','routines'])if(!o[k]||typeof o[k]!=='object')o[k]={};if(!Array.isArray(o.sessions))o.sessions=[];if(!isDate(o.settings.start))o.settings.start=f.settings.start;return o}
 let storeOk=true;
-function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLDKEY))}catch(e){storeOk=false}S=norm(o)}
+function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){storeOk=false}S=norm(o)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storeOk=true}catch(e){storeOk=false}}
 
 /* ---------- Programmlogik ---------- */
