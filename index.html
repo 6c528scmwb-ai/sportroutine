@@ -170,8 +170,8 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 <script>
 {
 /* ---------- Daten: Übungen ---------- */
-const AREA={fw:'Freie Gewichte',gk:'Klimmzuggerät',bd:'Band (am Rack befestigt)',m:'Matte'};
-const AREAS=['fw','gk','bd','m'];
+const AREA={fw:'Freie Gewichte',gk:'Klimmzuggerät',kz:'Kabelzug',bd:'Band (am Rack befestigt)',m:'Matte'};
+const AREAS=['fw','gk','kz','bd','m'];
 const EX={
 kbdl:{n:'Kreuzheben mit 2 Kettlebells',a:'fw',w:1,u:'Wdh',d:'Kettlebells neben den Füßen, Stand hüftbreit. Hüfte nach hinten schieben, Knie leicht beugen, Rücken lang. Griffe fest, Bauch anspannen, aus den Beinen hochdrücken und oben das Gesäß anspannen.',l:'Oben aufrecht stehen, nicht nach hinten lehnen.'},
 rdl:{n:'Rumänisches Kreuzheben (Langhantel)',a:'fw',w:1,u:'Wdh',d:'Stange vor den Oberschenkeln, Knie leicht gebeugt. Hüfte nach hinten schieben und die Stange nah am Bein absenken, bis die Rückseite der Oberschenkel deutlich zieht. Über die Hüfte wieder aufrichten.',l:'Nur so tief, wie der Rücken neutral bleibt. Oben nicht überstrecken.'},
@@ -187,6 +187,13 @@ latc:{n:'Latzug enger Griff',a:'gk',w:1,u:'Wdh',d:'Enger, paralleler Griff, sons
 crow:{n:'Rudern am Kabel sitzend',a:'gk',w:1,u:'Wdh',d:'Aufrecht sitzen, Knie leicht gebeugt. Griff zum Bauch ziehen, Schulterblätter zusammen, kontrolliert zurück.',l:'Oberkörper bleibt aufrecht, kein Schwung aus dem Rücken.'},
 csrow:{n:'Rudern auf der Schrägbank',a:'fw',w:1,u:'Wdh',d:'Bank auf ca. 30–45° stellen, in Bauchlage auflegen, Kurzhanteln hängen nach unten. Zur Hüfte ziehen, Schulterblätter zusammen, langsam ablassen.',l:'Der Bauch liegt auf, der untere Rücken ist entlastet. Kopf in Verlängerung der Wirbelsäule.'},
 chin:{n:'Klimmzug mit Unterstützung',a:'gk',w:1,u:'Wdh',d:'Am Klimmzuggerät mit Gegengewicht auf die Plattform knien oder stellen. Aus dem Hang die Schulterblätter nach unten ziehen, Kinn über die Stange, langsam ablassen. Eingetragene kg = Unterstützung: weniger kg ist schwerer.',l:'Bauch und Gesäß anspannen, kein Hohlkreuz beim Hochziehen.'},
+rdlkh:{n:'Rumänisches Kreuzheben mit Kurzhanteln',a:'fw',w:1,u:'Wdh',d:'Kurzhanteln vor den Oberschenkeln, Knie leicht gebeugt. Hüfte nach hinten schieben, die Hanteln nah am Bein absenken, bis die Rückseite der Oberschenkel deutlich zieht. Über die Hüfte wieder aufrichten.',l:'Rücken lang, nicht rund werden. Nur so tief, wie der Rücken neutral bleibt.'},
+sidebend:{n:'Seitbeuge mit Kurzhantel',a:'fw',w:1,u:'Wdh',s:1,d:'Aufrecht stehen, Kurzhantel in einer Hand, die andere Hand an der Hüfte. Oberkörper langsam zur Hantelseite neigen und aus der seitlichen Rumpfmuskulatur wieder aufrichten.',l:'Kleiner Bewegungsweg, nicht nach vorn oder hinten kippen, nicht mitdrehen. Leichtes Gewicht.'},
+deadbugkb:{n:'Dead Bug mit Kurzhantel',a:'m',w:1,u:'Wdh',s:1,d:'Wie Dead Bug, eine leichte Kurzhantel mit beiden Händen über der Brust halten. Die Arme bleiben oben, die Beine strecken sich im Wechsel.',l:'Der untere Rücken bleibt am Boden.'},
+deadbugkb2:{n:'Dead Bug mit Kurzhantel, Beine gestreckt',a:'m',w:1,u:'Wdh',s:1,d:'Kurzhantel mit beiden Händen über der Brust, das Bein wird gestreckt Richtung Boden abgesenkt.',l:'Nur so weit absenken, wie der untere Rücken am Boden bleibt.'},
+hkpress:{n:'Halbkniend einarmig Kurzhantel-Drücken',a:'fw',w:1,u:'Wdh',s:1,d:'Halbkniestand, das Knie auf der Seite der Hantel ist unten. Kurzhantel auf Schulterhöhe, senkrecht über den Kopf drücken, kontrolliert zurück.',l:'Gesäß des hinteren Beins fest, Rippen unten, kein Hohlkreuz.'},
+chop:{n:'Holzhacker mit Band',a:'bd',w:0,u:'Wdh',s:1,d:'Band hoch am Rack befestigen, seitlich dazu stehen. Griff mit beiden Händen diagonal von oben nach unten zur gegenüberliegenden Hüfte ziehen, langsam zurück.',l:'Die Bewegung kommt aus Armen und Schultern, Becken und unterer Rücken bleiben ruhig.'},
+renegade:{n:'Rudern im Stütz',a:'fw',w:1,u:'Wdh',s:1,d:'Hoher Stütz auf zwei Kurzhanteln, Füße etwas breiter als hüftbreit. Eine Hantel zur Hüfte rudern, absetzen, Seite wechseln.',l:'Becken bleibt waagerecht und dreht nicht auf. Leichte Hanteln.'},
 deadbug:{n:'Dead Bug',a:'m',w:0,u:'Wdh',s:1,d:'Rückenlage, Arme zur Decke, Hüfte und Knie 90°. Gegengleich einen Arm und ein Bein langsam strecken, dabei ausatmen. Zurück und Seite wechseln.',l:'Der untere Rücken bleibt am Boden. Hebt er ab: Bewegung kleiner machen.'},
 deadbug2:{n:'Dead Bug, Beine gestreckt',a:'m',w:0,u:'Wdh',s:1,d:'Wie Dead Bug, das Bein wird gestreckt Richtung Boden abgesenkt.',l:'Nur so weit absenken, wie der untere Rücken am Boden bleibt.'},
 sidek:{n:'Seitstütz auf den Knien',a:'m',w:0,u:'s',s:1,d:'Seitlage, Ellbogen unter der Schulter, Knie gebeugt. Hüfte anheben, bis Knie, Hüfte und Kopf eine Linie bilden.',l:'Hüfte nicht nach hinten schieben.'},
@@ -196,7 +203,7 @@ saw:{n:'Body Saw',a:'m',w:0,u:'Wdh',d:'Unterarmstütz, Füße auf Handtuch oder 
 goblet:{n:'Goblet Squat',a:'fw',w:1,u:'Wdh',d:'Kettlebell oder Kurzhantel vor der Brust. Füße etwas breiter als hüftbreit, Oberkörper aufrecht, zwischen die Beine absinken und über die ganze Fußsohle hochdrücken.',l:'Nur so tief, wie das Becken nicht abkippt.'},
 lunge:{n:'Ausfallschritt rückwärts',a:'fw',w:1,u:'Wdh',s:1,d:'Kurzhanteln seitlich. Großer Schritt nach hinten, hinteres Knie Richtung Boden, aus dem vorderen Bein zurückdrücken.',l:'Oberkörper aufrecht, Becken gerade.'},
 split:{n:'Split Squat mit Kurzhanteln',a:'fw',w:1,u:'Wdh',s:1,d:'Feste Schrittstellung. Senkrecht absenken, bis das hintere Knie fast den Boden berührt, wieder hoch.',l:'Rumpf fest, Becken nicht nach vorn kippen.'},
-bulg:{n:'Bulgarian Split Squat',a:'fw',w:1,u:'Wdh',s:1,d:'Hinterer Fuß auf der Bank. Über das vordere Bein absenken, Oberkörper leicht vorgeneigt.',l:'Der Hüftbeuger des hinteren Beins zieht: Becken nicht ins Hohlkreuz kippen lassen.'},
+bulg:{n:'Bulgarischer Split Squat',a:'fw',w:1,u:'Wdh',s:1,d:'Hinterer Fuß auf der Bank. Über das vordere Bein absenken, Oberkörper leicht vorgeneigt. Zum Einstieg ohne Gewicht, Kurzhanteln erst bei sauberer Ausführung.',l:'Der Hüftbeuger des hinteren Beins zieht: Becken nicht ins Hohlkreuz kippen lassen.'},
 front:{n:'Front Squat',a:'fw',w:1,u:'Wdh',d:'Langhantel vorn auf den Schultern, Ellbogen hoch. Aufrecht absinken und hochdrücken.',l:'Leichtes Gewicht, saubere Technik. Nur so tief, wie der Rücken neutral bleibt.'},
 halo:{n:'Kettlebell Halo',a:'fw',w:1,u:'Wdh',d:'Kettlebell am Griff kopfüber halten und eng um den Kopf kreisen. Je Satz beide Richtungen.',l:'Rippen unten. Weichst du ins Hohlkreuz aus, ist das Gewicht zu schwer.'},
 standw:{n:'Standwaage',a:'fw',w:1,u:'Wdh',s:1,d:'Einbeiniges Kreuzheben: Gewicht in der Hand gegenüber dem Standbein. Oberkörper nach vorn, freies Bein nach hinten, Becken bleibt waagerecht.',l:'Langsam, Rücken neutral, Becken nicht aufdrehen.'},
@@ -206,9 +213,9 @@ cpress:{n:'Brustpresse',a:'gk',w:1,u:'Wdh',d:'Sitz so einstellen, dass die Griff
 floorp:{n:'Kurzhantel-Bodendrücken',a:'fw',w:1,u:'Wdh',d:'Rückenlage auf dem Boden oder der Matte, Knie aufgestellt. Kurzhanteln über der Brust, absenken bis die Oberarme den Boden berühren, wieder hochdrücken.',l:'Der Rücken liegt flach, ein Hohlkreuz ist kaum möglich.'},
 face:{n:'Face Pulls mit Band',a:'bd',w:0,u:'Wdh',d:'Band auf Augenhöhe am Rack befestigen. Zum Gesicht ziehen, Ellbogen hoch und nach außen, Schulterblätter zusammen. Mehr Widerstand: weiter weg stellen oder stärkeres Band.',l:'Nicht zurücklehnen.'},
 pallof:{n:'Pallof Press mit Band',a:'bd',w:0,u:'Wdh',s:1,d:'Band auf Brusthöhe am Rack befestigen, seitlich dazu stellen, Griff vor der Brust. Arme gerade nach vorn drücken und zurück, ohne dass der Rumpf mitdreht.',l:'Becken und Schultern bleiben nach vorn ausgerichtet.'},
-pallofh:{n:'Pallof Press mit Halten',a:'bd',w:0,u:'Wdh',s:1,d:'Wie Pallof Press mit Band, die Arme vorn jeweils 5 s halten.',l:'Rumpf bleibt ruhig.'},
+pallofh:{n:'Pallof Press mit Halten',a:'bd',w:0,u:'Wdh',s:1,d:'Wie Pallof Press mit Band, die Arme vorn jeweils 3–5 s halten.',l:'Rumpf bleibt ruhig.'},
 pallofs:{n:'Pallof Press mit Schritt',a:'bd',w:0,u:'Wdh',s:1,d:'Arme vorn gestreckt halten und seitlich vom Rack weg und wieder zurück gehen. Das Band zieht stärker, je weiter du gehst.',l:'Rumpf bleibt ruhig.'},
-abd:{n:'Abduktion am Kabel',a:'gk',w:1,u:'Wdh',s:1,d:'Manschette am Fußgelenk, seitlich zum Kabelzug. Bein kontrolliert seitlich abspreizen.',l:'Oberkörper aufrecht, nicht zur Seite neigen.'},
+abd:{n:'Abduktion am Kabelzug',a:'kz',w:1,u:'Wdh',s:1,d:'Manschette am Fußgelenk, seitlich zum Kabelzug. Bein kontrolliert seitlich abspreizen.',l:'Oberkörper aufrecht, nicht zur Seite neigen.'},
 walk:{n:'Seitgang mit Miniband',a:'bd',w:0,u:'Wdh',s:1,d:'Miniband über den Knöcheln oder knapp über den Knien. Leicht in die Knie, Oberkörper aufrecht, seitliche Schritte mit Spannung im Band.',l:'Becken bleibt gerade, nicht seitlich kippen.'},
 plank:{n:'Unterarmstütz',a:'m',w:0,u:'s',d:'Ellbogen unter den Schultern, Körper in einer Linie, Gesäß und Bauch fest.',l:'Becken nicht durchhängen lassen.'},
 plankw:{n:'Unterarmstütz mit Gewichtsverlagerung',a:'m',w:0,u:'s',d:'Unterarmstütz, das Gewicht langsam vor und zurück oder von Seite zu Seite verlagern.',l:'Becken bleibt ruhig.'},
@@ -216,12 +223,12 @@ push:{n:'Liegestütz',a:'m',w:0,u:'Wdh',d:'Hände etwas breiter als schulterbrei
 };
 /* [id, Sätze, Ziel, Alternative-id, Alternative-Ziel] */
 const PLAN={
-1:{A:[['kbdl',3,'12–15'],['csrow',3,'12–15'],['chin',3,'10–12'],['gbridge',3,'12–15'],['deadbug',3,'8 / Seite'],['sidek',3,'20 s / Seite']],
-   B:[['goblet',3,'12–15'],['lunge',3,'10–12 / Seite'],['halo',3,'5–8 / Richtung'],['floorp',3,'12–15'],['face',3,'15'],['pallof',3,'10 / Seite'],['walk',3,'12 Schritte / Seite'],['plank',3,'20 s']]},
-2:{A:[['rdl',3,'8–12'],['hthrust',3,'8–12'],['dbrow',3,'8–12 / Seite'],['chin',3,'8–10'],['deadbug2',3,'8 / Seite'],['side',3,'30 s / Seite']],
-   B:[['goblet',3,'8–12'],['split',3,'8–12 / Seite'],['standw',3,'8–10 / Seite'],['dbbench',3,'8–12'],['halo',3,'6–8 / Richtung'],['face',3,'12–15'],['pallofh',3,'10 / Seite'],['plank',3,'30 s']]},
-3:{A:[['trapbar',4,'6–10','swing','10–15'],['hthrust1',3,'8–10 / Seite'],['bentrow',3,'6–10'],['chin',3,'5–8'],['saw',3,'8–10'],['sidel',3,'30 s / Seite']],
-   B:[['front',4,'6–10'],['bulg',3,'6–10 / Seite'],['carry',3,'20 m / Seite'],['halo',3,'6–8 / Richtung'],['face',3,'12–15'],['pallofs',3,'8–10 / Seite'],['push',3,'8–12'],['plankw',3,'40 s']]}
+1:{A:[['rdlkh',3,'10–12'],['gbridge',3,'12–15'],['csrow',3,'12–15'],['chin',3,'10–12'],['deadbug',3,'8 / Seite'],['sidebend',3,'12 / Seite']],
+   B:[['goblet',3,'12–15'],['bulg',3,'8–10 / Seite'],['halo',3,'5–8 / Richtung'],['floorp',3,'12–15'],['face',3,'15'],['pallofh',3,'10 / Seite'],['abd',3,'12–15 / Seite'],['plank',3,'20 s']]},
+2:{A:[['standw',3,'8–10 / Seite'],['hthrust',3,'8–12'],['bentrow',3,'8–12'],['chin',3,'8–10'],['deadbugkb',3,'8 / Seite'],['side',3,'30 s / Seite']],
+   B:[['goblet',3,'8–12'],['bulg',3,'8–10 / Seite'],['halo',3,'6–8 / Richtung'],['dbbench',3,'8–12'],['face',3,'12–15'],['chop',3,'10 / Seite'],['abd',3,'10–12 / Seite'],['plank',3,'30 s']]},
+3:{A:[['swing',4,'10–15'],['hthrust1',3,'8–10 / Seite'],['bentrow',4,'6–10'],['chin',3,'5–8'],['deadbugkb2',3,'8 / Seite'],['sidel',3,'30 s / Seite']],
+   B:[['front',4,'6–10'],['bulg',3,'6–10 / Seite'],['hkpress',3,'8–10 / Seite'],['push',3,'8–12'],['face',3,'12–15'],['renegade',3,'6–8 / Seite'],['abd',3,'10–12 / Seite'],['plankw',3,'40 s']]}
 };
 const USED=new Set(Object.values(PLAN).flatMap(u=>[...u.A,...u.B]).flatMap(q=>[q[0],q[3]]).filter(Boolean));
 const pEnt=(D,i)=>{const P=PLAN[D.ph][D.unit],e=D.ex[i];return(P[i]&&P[i][0]===e.base)?P[i]:(P.find(q=>q[0]===e.base)||[e.base,e.sets.length,''])};
@@ -479,7 +486,7 @@ function vMehr(){const p=prog(today());
   h+=`<h2>Grundsätze bei Gleitwirbel L5</h2><section class=card><ul class="rules sm"><li>Rücken in neutraler Haltung stabilisieren, nicht viel bewegen.</li><li>Meiden: Hohlkreuz am Bewegungsende und unter Last, Hyperextensions über neutral, Superman, tiefe Rückbeugen, hängendes Beinheben.</li><li>Rumpfübungen am Ende des Trainings, nie vor Kreuzheben oder Kniebeuge.</li><li>Bei ausstrahlenden Schmerzen ins Bein oder Taubheit: abbrechen und ärztlich abklären.</li></ul></section>`;
   h+=`<h2>Auf den Home-Bildschirm</h2><section class=card><p class=sm>In Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach startet die App wie eine normale App und funktioniert auch offline.</p></section>`;
   h+=`<h2>Zurücksetzen</h2><section class=card><button class="btn wide" data-act=reset>${conf==='reset'?'Wirklich alle Daten löschen?':'Alle Daten löschen'}</button></section>
-  <p class="mut sm" style="text-align:center;margin-top:24px">Sportroutine · Version 7 · IK</p>`;
+  <p class="mut sm" style="text-align:center;margin-top:24px">Sportroutine · Version 8 · IK</p>`;
   return h}
 
 /* ---------- Aktionen ---------- */
